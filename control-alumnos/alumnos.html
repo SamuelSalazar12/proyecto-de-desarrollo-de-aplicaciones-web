@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alumnos | Control Escolar</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<header class="barra">
+  <span class="marca">Control Escolar</span>
+  <a href="alumnos.html" class="activo">Alumnos</a>
+  <a href="carreras.html">Carreras</a>
+  <button id="salir">Cerrar sesión</button>
+</header>
+  <main>
+    <section class="panel no-imprimir">
+      <h2 id="titulo">Nuevo alumno</h2>
+      <form id="formAlumno" novalidate>
+        <div class="form-grid">
+          <div><label for="matricula">Matrícula</label><input id="matricula" name="matricula" placeholder="A2024001"><p class="error"></p></div>
+          <div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre"><p class="error"></p></div>
+          <div><label for="correo">Correo</label><input id="correo" name="correo" type="email"><p class="error"></p></div>
+          <div><label for="carreraId">Carrera</label><select id="carreraId" name="carreraId"></select><p class="error"></p></div>
+          <div><label for="foto">Foto (JPG o PNG)</label><input id="foto" name="foto" type="file" accept="image/png,image/jpeg"><p class="error"></p>
+            <img id="vistaFoto" alt="Vista previa" hidden width="60" height="60" style="object-fit:cover;border-radius:50%"></div>
+        </div>
+        <div class="acciones">
+          <button class="btn" type="submit">Guardar alumno</button>
+          <button class="btn sec" type="button" id="cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="solo-impresion"><h1>Lista de alumnos</h1></div>
+      <div class="herramientas">
+        <input id="buscar" type="search" placeholder="Buscar por matrícula, nombre o correo">
+        <select id="filtroCarrera" style="max-width:280px"></select>
+        <button class="btn sec" id="exportar">Descargar CSV</button>
+        <button class="btn sec" id="imprimir">Imprimir lista</button>
+      </div>
+      <p>Alumnos mostrados: <strong id="total">0</strong></p>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Foto</th><th>Matrícula</th><th>Nombre</th><th>Correo</th><th>Carrera</th><th class="col-acciones">Acciones</th></tr></thead>
+          <tbody id="tbodyAlumnos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/alumnos.js"></script>
+</body>
+</html>

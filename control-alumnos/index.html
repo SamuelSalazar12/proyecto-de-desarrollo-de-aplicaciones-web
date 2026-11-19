@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | Control Escolar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="login">
+    <form id="formLogin" class="panel" novalidate>
+      <h1>Control Escolar</h1>
+      <p>Inicia sesión para administrar alumnos y carreras.</p>
+      <div>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" autocomplete="username">
+        <p class="error"></p>
+      </div>
+      <div>
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" autocomplete="current-password">
+        <p class="error"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="recordar"> Recordar mi usuario</label>
+      <button class="btn" type="submit">Entrar</button>
+      <p style="font-size:.8rem;color:#5b6773">Prueba con: admin / 1234</p>
+    </form>
+  </main>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

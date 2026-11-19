@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carreras | Control Escolar</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<header class="barra">
+  <span class="marca">Control Escolar</span>
+  <a href="alumnos.html">Alumnos</a>
+  <a href="carreras.html" class="activo">Carreras</a>
+  <button id="salir">Cerrar sesión</button>
+</header>
+  <main>
+    <section class="panel no-imprimir">
+      <h2 id="titulo">Nueva carrera</h2>
+      <form id="formCarrera" novalidate>
+        <div class="form-grid">
+          <div><label for="clave">Clave</label><input id="clave" name="clave" placeholder="LCC"><p class="error"></p></div>
+          <div><label for="nombre">Nombre de la carrera</label><input id="nombre" name="nombre"><p class="error"></p></div>
+        </div>
+        <div class="acciones">
+          <button class="btn" type="submit">Guardar carrera</button>
+          <button class="btn sec" type="button" id="cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="solo-impresion"><h1>Catálogo de carreras</h1></div>
+      <div class="herramientas"><input id="buscar" type="search" placeholder="Buscar por clave o nombre"></div>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Clave</th><th>Nombre</th><th class="col-acciones">Acciones</th></tr></thead>
+          <tbody id="tbodyCarreras"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/carreras.js"></script>
+</body>
+</html>
