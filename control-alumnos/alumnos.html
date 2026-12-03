@@ -12,7 +12,7 @@
   <span class="marca">Control Escolar</span>
   <a href="alumnos.html" class="activo">Alumnos</a>
   <a href="carreras.html">Carreras</a>
-  <button id="salir">Cerrar sesión</button>
+  <button id="salir" type="button">Cerrar sesión</button>
 </header>
   <main>
     <section class="panel no-imprimir">
@@ -23,8 +23,18 @@
           <div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre"><p class="error"></p></div>
           <div><label for="correo">Correo</label><input id="correo" name="correo" type="email"><p class="error"></p></div>
           <div><label for="carreraId">Carrera</label><select id="carreraId" name="carreraId"></select><p class="error"></p></div>
-          <div><label for="foto">Foto (JPG o PNG)</label><input id="foto" name="foto" type="file" accept="image/png,image/jpeg"><p class="error"></p>
-            <img id="vistaFoto" alt="Vista previa" hidden width="60" height="60" style="object-fit:cover;border-radius:50%"></div>
+          <div>
+            <label for="foto">Foto (JPG o PNG, máx. 500 KB)</label>
+            <div id="zonaDrop" class="drop-zona" tabindex="0">
+              <span>Arrastra y suelta una imagen aquí o haz clic para seleccionar</span>
+              <input id="foto" name="foto" type="file" accept="image/png,image/jpeg">
+            </div>
+            <p class="error"></p>
+            <div class="preview-wrap">
+              <img id="vistaFoto" alt="Vista previa" hidden width="60" height="60" style="object-fit:cover;border-radius:50%">
+              <button type="button" id="quitarFoto" class="btn sec chico" hidden>Quitar foto</button>
+            </div>
+          </div>
         </div>
         <div class="acciones">
           <button class="btn" type="submit">Guardar alumno</button>
@@ -38,8 +48,9 @@
       <div class="herramientas">
         <input id="buscar" type="search" placeholder="Buscar por matrícula, nombre o correo">
         <select id="filtroCarrera" style="max-width:280px"></select>
-        <button class="btn sec" id="exportar">Descargar CSV</button>
-        <button class="btn sec" id="imprimir">Imprimir lista</button>
+        <button class="btn sec" type="button" id="exportar">Descargar CSV</button>
+        <button class="btn sec" type="button" id="exportarXml">Descargar XML</button>
+        <button class="btn sec" type="button" id="imprimir">Imprimir lista</button>
       </div>
       <p>Alumnos mostrados: <strong id="total">0</strong></p>
       <div class="tabla-wrap">
@@ -52,6 +63,7 @@
   </main>
   <script src="js/utils.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/alumnos.js"></script>
 </body>

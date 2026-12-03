@@ -34,6 +34,7 @@ h2 {
   background: var(--tinta);
   color: #fff;
   padding: .75rem 1.5rem;
+  flex-wrap: wrap;
 }
 
 .barra .marca {
@@ -112,8 +113,44 @@ button:focus-visible {
 }
 
 input.invalido,
-select.invalido {
+select.invalido,
+.drop-zona.invalido {
   border-color: var(--peligro);
+}
+
+/* Zona Drag & Drop para fotografía */
+.drop-zona {
+  position: relative;
+  border: 2px dashed #b7c0ca;
+  border-radius: 6px;
+  padding: .75rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--texto-suave);
+  background: #fafbfc;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.drop-zona:hover,
+.drop-zona.activo {
+  border-color: var(--acento);
+  background: #eef7f7;
+  color: var(--tinta);
+}
+
+.drop-zona input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .35rem;
 }
 
 .error {
@@ -215,6 +252,7 @@ td img {
 .login {
   max-width: 360px;
   margin: 12vh auto;
+  padding: 0 1rem;
 }
 
 .login .btn {

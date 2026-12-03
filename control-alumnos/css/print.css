@@ -1,32 +1,36 @@
-/* Estilos de impresión*/
-@media print{
-  body{
-    background:#fff;
-    color:#000;
-    font-size:11pt;
+/* Estilos de impresión */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
   }
-  .barra,.no-imprimir,.acciones,.herramientas,.col-acciones{display:none !important}
-  main{
-    max-width:none;
-    margin:0;
-    padding:0;
+  .barra, .no-imprimir, .acciones, .herramientas, .col-acciones {
+    display: none !important;
   }
-  .panel{
-    border:0;
-    padding:0;
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
   }
-  .solo-impresion{
-    display:block;
-    margin-bottom:1rem;
-    border-bottom:2px solid #000;
+  .panel {
+    border: 0;
+    padding: 0;
   }
-  table{
-    font-size:10pt;
+  .solo-impresion {
+    display: block;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #000;
   }
-  th{
-    background:#eee !important;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
+  table {
+    font-size: 10pt;
   }
-  tr{page-break-inside:avoid}
+  th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
 }

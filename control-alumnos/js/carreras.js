@@ -1,70 +1,104 @@
-/* CRUD de carreras */
-requerirSesion();
+/* CRUD de carreras conectado a PHP + MySQL via AJAX/JSON */
+(async () => {
+  await requerirSesion();
 
-const form = document.getElementById('formCarrera');
-const tbody = document.getElementById('tbodyCarreras');
-const buscador = document.getElementById('buscar');
-let editandoId = null;
+  const form = document.getElementById('formCarrera');
+  const tbody = document.getElementById('tbodyCarreras');
+  const buscador = document.getElementById('buscar');
+  let editandoId = null;
+  let carrerasCache = [];
 
-function validar() {
-  const okC = marcarError(form.clave, /^[A-Za-z]{2,6}$/.test(form.clave.value.trim()) ? '' : 'Usa de 2 a 6 letras.');
-  const okN = marcarError(form.nombre, form.nombre.value.trim().length >= 5 ? '' : 'Mínimo 5 caracteres.');
-  return okC && okN;
-}
+  // Recuperar búsqueda guardada en localStorage
+  buscador.value = Preferencias.obtener('busquedaCarreras', '');
 
-function dibujarTabla() {
-  const q = buscador.value.trim().toLowerCase();
-  const lista = DB.leer('carreras').filter(c => (c.clave + ' ' + c.nombre).toLowerCase().includes(q));
-  tbody.innerHTML = lista.length ? lista.map(c => `
-    <tr>
-      <td>${esc(c.clave)}</td><td>${esc(c.nombre)}</td>
-      <td class="col-acciones">
-        <button class="btn sec chico" onclick="editar(${c.id})">Editar</button>
-        <button class="btn peligro chico" onclick="eliminar(${c.id})">Eliminar</button>
-      </td>
-    </tr>`).join('') : '<tr><td colspan="3" class="vacio">No hay carreras que mostrar.</td></tr>';
-}
+  function validar() {
+    const okC = marcarError(form.clave, /^[A-Za-z]{2,6}$/.test(form.clave.value.trim()) ? '' : 'Usa de 2 a 6 letras.');
+    const okN = marcarError(form.nombre, form.nombre.value.trim().length >= 5 ? '' : 'Mínimo 5 caracteres.');
+    return okC && okN;
+  }
 
-function limpiar() {
-  form.reset(); editandoId = null;
-  form.querySelectorAll('.invalido').forEach(c => marcarError(c, ''));
-  document.getElementById('titulo').textContent = 'Nueva carrera';
-}
+  async function dibujarTabla() {
+    const q = buscador.value.trim();
+    try {
+      const res = await API.get(`api/carreras.php?q=${encodeURIComponent(q)}`);
+      carrerasCache = res.datos || [];
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!validar()) return;
-  const lista = DB.leer('carreras');
-  const datos = { clave: form.clave.value.trim().toUpperCase(), nombre: form.nombre.value.trim() };
+      tbody.innerHTML = carrerasCache.length ? carrerasCache.map(c => `
+        <tr>
+          <td>${esc(c.clave)}</td>
+          <td>${esc(c.nombre)}</td>
+          <td class="col-acciones">
+            <button type="button" class="btn sec chico" data-editar="${c.id}">Editar</button>
+            <button type="button" class="btn peligro chico" data-eliminar="${c.id}">Eliminar</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="3" class="vacio">No hay carreras que mostrar.</td></tr>';
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="3" class="vacio">${esc(err.message)}</td></tr>`;
+    }
+  }
 
-  if (lista.some(c => c.clave === datos.clave && c.id !== editandoId))
-    return marcarError(form.clave, 'Esa clave ya existe.');
+  function limpiar() {
+    form.reset();
+    editandoId = null;
+    form.querySelectorAll('.invalido').forEach(c => marcarError(c, ''));
+    document.getElementById('titulo').textContent = 'Nueva carrera';
+  }
 
-  if (editandoId) Object.assign(lista.find(c => c.id === editandoId), datos);
-  else lista.push({ id: DB.nuevoId(lista), ...datos });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validar()) return;
 
-  DB.guardar('carreras', lista);
-  limpiar(); dibujarTabla();
-});
+    const datos = {
+      id: editandoId || 0,
+      clave: form.clave.value.trim().toUpperCase(),
+      nombre: form.nombre.value.trim(),
+    };
 
-function editar(id) {
-  const c = DB.leer('carreras').find(x => x.id === id);
-  editandoId = id;
-  form.clave.value = c.clave; form.nombre.value = c.nombre;
-  document.getElementById('titulo').textContent = 'Editar carrera';
-  form.clave.focus();
-}
+    try {
+      await API.postJson('api/carreras.php', datos);
+      limpiar();
+      await dibujarTabla();
+    } catch (err) {
+      if (err.campo === 'clave') marcarError(form.clave, err.message);
+      else if (err.campo === 'nombre') marcarError(form.nombre, err.message);
+      else alert(err.message);
+    }
+  });
 
-function eliminar(id) {
-  // No se puede borrar una carrera con alumnos asignados
-  if (DB.leer('alumnos').some(a => a.carreraId === id))
-    return alert('No puedes eliminar esta carrera: tiene alumnos asignados.');
-  if (!confirm('¿Eliminar esta carrera?')) return;
-  DB.guardar('carreras', DB.leer('carreras').filter(c => c.id !== id));
-  dibujarTabla();
-}
+  tbody.addEventListener('click', async e => {
+    const btnEditar = e.target.closest('[data-editar]');
+    if (btnEditar) {
+      const id = Number(btnEditar.dataset.editar);
+      const c = carrerasCache.find(x => Number(x.id) === id);
+      if (!c) return;
+      editandoId = id;
+      form.clave.value = c.clave;
+      form.nombre.value = c.nombre;
+      document.getElementById('titulo').textContent = 'Editar carrera';
+      form.clave.focus();
+      return;
+    }
 
-document.getElementById('cancelar').addEventListener('click', limpiar);
-buscador.addEventListener('input', dibujarTabla);
-document.getElementById('salir').addEventListener('click', cerrarSesion);
-dibujarTabla();
+    const btnEliminar = e.target.closest('[data-eliminar]');
+    if (btnEliminar) {
+      const id = Number(btnEliminar.dataset.eliminar);
+      if (!confirm('¿Eliminar esta carrera?')) return;
+      try {
+        await API.delete(`api/carreras.php?id=${id}`);
+        if (editandoId === id) limpiar();
+        await dibujarTabla();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+  });
+
+  document.getElementById('cancelar').addEventListener('click', limpiar);
+  buscador.addEventListener('input', () => {
+    Preferencias.guardar('busquedaCarreras', buscador.value.trim());
+    dibujarTabla();
+  });
+  document.getElementById('salir').addEventListener('click', cerrarSesion);
+
+  await dibujarTabla();
+})();
